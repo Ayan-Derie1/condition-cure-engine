@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ConditionCureEngine</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">
+      ConditionCureEngine <span class="heart">♥</span>
+       <a data-page="heart">♥</a>
+    </div>
+
+    <nav class="nav-links">
+      <a data-page="help">Help</a>
+      <a data-page="home" class="active">Home</a>
+      <a data-page="checker">Symptom Checker</a>
+      <a data-page="conditions">Conditions</a>
+      <a data-page="remedies">Remedies</a>
+      <a data-page="videos">Educational Videos</a>
+    </nav>
+
+    <div class="nav-icons">
+      <i class="fas fa-droplet"></i>
+      <i class="fas fa-user-circle"></i>
+    </div>
+  </header>
+  <!-- ================= HELP PAGE ================= -->
+<section id="help" class="page">
+  <div class="page-container help-page">
+    <div class="help-header">
+      <span class="section-badge">Transparency & Safety</span>
+      <h2><i class="fas fa-circle-info"></i> How This Tool Works</h2>
+      <p class="page-subtitle">
+        Clear, safe, and NHS-aligned symptom guidance
+      </p>
+    </div>
+
+    <div class="help-grid">
+      <div class="help-card">
+        <div class="help-icon">
+          <i class="fas fa-stethoscope"></i>
+        </div>
+        <h3>Purpose</h3>
+        <p>
+          This tool provides early health guidance based on user-reported symptoms.
+          It does not provide a medical diagnosis.
+        </p>
+      </div>
+
+      <div class="help-card">
+        <div class="help-icon">
+          <i class="fas fa-circle-question"></i>
+        </div>
+        <h3>Why we ask questions</h3>
+        <p>
+          Each question helps identify serious symptoms early and guide you to the safest next step.
+        </p>
+      </div>
+
+      <div class="help-card">
+        <div class="help-icon">
+          <i class="fas fa-shield-heart"></i>
+        </div>
+        <h3>Clinical safety</h3>
+        <p>
+          Red-flag symptoms trigger immediate emergency advice in line with NHS triage principles.
+        </p>
+      </div>
+
+      <div class="help-card">
+        <div class="help-icon">
+          <i class="fas fa-lock"></i>
+        </div>
+        <h3>Data & Privacy</h3>
+        <p>
+          No personal data is stored. All information is processed only within your current session.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+  <!-- ================= HOME PAGE ================= -->
+  <section id="home" class="page active features">
+    <p class="welcome">Welcome to ConditionCureEngine</p>
+
+    <h1 class="headline">
+      Have you ever wished you could truly understand your symptoms?
+    </h1>
+
+    <p class="subtext">
+      Now you can, in just a few clicks, with an intelligent platform that
+      provides clear, safe, and reliable health guidance.
+    </p>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="icon circles"></div>
+        <h3>Check Your Symptoms</h3>
+        <p>Assess symptoms safely using NHS-aligned guidance.</p>
+        <button data-page="checker">Get Started</button>
+      </div>
+
+      <div class="feature-card">
+        <div class="icon">📖</div>
+        <h3>Common Conditions</h3>
+        <p>Learn about common health conditions and their treatments.</p>
+        <button data-page="conditions">Explore</button>
+      </div>
+
+      <div class="feature-card">
+        <div class="icon">🍎</div>
+        <h3>Home Remedies</h3>
+        <p>Discover evidence-based home remedies for minor ailments.</p>
+        <button data-page="remedies">View</button>
+      </div>
+
+      <div class="feature-card">
+        <div class="icon">▶</div>
+        <h3>Educational Videos</h3>
+        <p>Watch trusted health and wellness educational content.</p>
+        <button data-page="videos">Watch</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SYMPTOM CHECKER ================= -->
+  <section id="checker" class="page">
+    <div class="page-container">
+      <h2>Intelligent Symptom Checker</h2>
+      <p class="page-subtitle">Get personalized health guidance based on your symptoms</p>
+
+      <div class="checker-form">
+        <p class="helper-text">
+          We ask these questions to identify serious symptoms early and guide you to
+          the safest level of care.
+        </p>
+
+        <div class="form-group">
+          <label for="ageInput">Age</label>
+          <input type="number" id="ageInput" min="1" max="120" placeholder="Enter your age">
+          <!-- CHILD SAFETY ALERT -->
+  <div id="childWarning" class="child-warning" style="display: none;">
+    ⚠️ Young children can become unwell quickly. Please seek medical advice if unsure.
+  </div>
+        </div>
+
+    <div class="form-group">
+  <h4>Select symptoms:</h4>
+
+  <h5>Mild symptoms</h5>
+  <div class="symptoms-list">
+    <label class="symptom-option"><input type="checkbox" value="Headache"><span>Headache</span></label>
+    <label class="symptom-option"><input type="checkbox" value="Mild fever"><span>Mild fever</span></label>
+    <label class="symptom-option"><input type="checkbox" value="Cough"><span>Cough</span></label>
+    <label class="symptom-option"><input type="checkbox" value="Sore throat"><span>Sore throat</span></label>
+    <label class="symptom-option"><input type="checkbox" value="Runny nose"><span>Runny nose</span></label>
+    <label class="symptom-option"><input type="checkbox" value="Fatigue"><span>Fatigue</span></label>
+  </div>
+
+  <h5>Moderate symptoms</h5>
+  <div class="symptoms-list">
+    <label class="symptom-option"><input type="checkbox" value="Dizziness"><span>Dizziness</span></label>
+    <label class="symptom-option"><input type="checkbox" value="Vomiting"><span>Vomiting</span></label>
+    <label class="symptom-option"><input type="checkbox" value="Diarrhoea"><span>Diarrhoea</span></label>
+    <label class="symptom-option"><input type="checkbox" value="Abdominal pain"><span>Abdominal pain</span></label>
+    <label class="symptom-option"><input type="checkbox" value="Persistent fever"><span>Persistent fever</span></label>
+  </div>
+
+  <h5>Urgent Symptoms</h5>
+  <div class="symptoms-list">
+    <label class="symptom-option"><input type="checkbox" value="Chest pain"><span>Chest pain</span></label>
+    <label class="symptom-option"><input type="checkbox" value="Shortness of breath"><span>Shortness of breath</span></label>
+    <label class="symptom-option"><input type="checkbox" value="Coughing up blood"><span>Coughing up blood</span></label>
+    <label class="symptom-option"><input type="checkbox" value="Seizure"><span>Seizure</span></label>
+    <label class="symptom-option"><input type="checkbox" value="Severe sudden abdominal pain"><span>Severe sudden abdominal pain</span></label>
+  </div>
+</div>
+
+        <button id="assessBtn" class="primary-btn">
+          <i class="fas fa-stethoscope"></i> Assess My Symptoms
+        </button>
+      </div>
+
+      <div id="resultContainer" class="result-container">
+        <pre id="resultText"></pre>
+
+        <div class="escalation">
+          <p>Still unsure or symptoms getting worse?</p>
+          <a href="https://111.nhs.uk" target="_blank" class="secondary-btn">
+            Contact NHS 111
+          </a>
+        </div>
+
+        <button id="downloadBtn" class="primary-btn">
+          Download Symptom Summary
+        </button>
+
+        <div class="nhs-links">
+          <h4>Trusted NHS Information</h4>
+          <a href="https://www.nhs.uk/conditions/" target="_blank">NHS Conditions A–Z</a>
+          <a href="https://111.nhs.uk" target="_blank">NHS 111 Online</a>
+        </div>
+      </div>
+    </div>
+  </section>
+<!-- ================= CONDITIONS ================= -->
+<section id="conditions" class="page">
+  <div class="page-container">
+    <!-- Header with decorative elements -->
+    <div class="section-header">
+      <span class="section-badge">NHS Aligned Information</span>
+      <h2><i class="fas fa-notes-medical"></i> Common Conditions</h2>
+      <p class="page-subtitle">Evidence-based guidance for better understanding</p>
+      <div class="header-decoration">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <!-- Filter Buttons Only (No Search Bar) -->
+    <div class="filter-buttons-container">
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">All Conditions</button>
+        <button class="filter-btn" data-filter="respiratory">Respiratory</button>
+        <button class="filter-btn" data-filter="viral">Viral</button>
+        <button class="filter-btn" data-filter="immune">Immune System</button>
+        <button class="filter-btn" data-filter="digestive">Digestive</button>
+        <button class="filter-btn" data-filter="skin">Skin</button>
+      </div>
+    </div>
+
+    <!-- Conditions Grid with More Cards -->
+    <div class="conditions-grid-enhanced" id="conditionsGrid">
+      <!-- Common Cold Card -->
+      <div class="condition-card-enhanced" data-category="respiratory viral">
+        <div class="card-header" style="background: linear-gradient(135deg, #9b7fd2, #7a5bbf);">
+          <div class="card-icon">
+            <i class="fas fa-head-side-cough"></i>
+          </div>
+          <h3>Common Cold</h3>
+          <span class="condition-badge">Very Common</span>
+        </div>
+        <div class="card-body">
+          <p class="condition-desc">A viral infection affecting the nose and throat. Usually harmless but uncomfortable.</p>
+          
+          <div class="symptom-chips">
+            <span class="chip"><i class="fas fa-thermometer-half"></i> Runny nose</span>
+            <span class="chip"><i class="fas fa-throat"></i> Sore throat</span>
+            <span class="chip"><i class="fas fa-lungs"></i> Cough</span>
+            <span class="chip"><i class="fas fa-tired"></i> Fatigue</span>
+          </div>
+          
+          <div class="condition-details">
+            <div class="detail-item">
+              <i class="fas fa-clock"></i>
+              <div>
+                <strong>Duration</strong>
+                <span>7-10 days</span>
+              </div>
+            </div>
+            <div class="detail-item">
+              <i class="fas fa-capsules"></i>
+              <div>
+                <strong>Treatment</strong>
+                <span>Rest, hydration, OTC remedies</span>
+              </div>
+            </div>
+          </div>
+          
+          <button class="learn-more-btn" onclick="showConditionDetails('cold')">
+            Learn More <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Influenza (Flu) Card -->
+      <div class="condition-card-enhanced" data-category="respiratory viral">
+        <div class="card-header" style="background: linear-gradient(135deg, #8a6fc9, #6b4e9e);">
+          <div class="card-icon">
+            <i class="fas fa-temperature-high"></i>
+          </div>
+          <h3>Influenza (Flu)</h3>
+          <span class="condition-badge seasonal">Seasonal</span>
+        </div>
+        <div class="card-body">
+          <p class="condition-desc">A contagious respiratory illness caused by flu viruses. Can be mild to severe.</p>
+          
+          <div class="symptom-chips">
+            <span class="chip"><i class="fas fa-thermometer-full"></i> High fever</span>
+            <span class="chip"><i class="fas fa-dumbbell"></i> Body aches</span>
+            <span class="chip"><i class="fas fa-battery-quarter"></i> Fatigue</span>
+            <span class="chip"><i class="fas fa-head-side-cough"></i> Dry cough</span>
+          </div>
+          
+          <div class="condition-details">
+            <div class="detail-item">
+              <i class="fas fa-syringe"></i>
+              <div>
+                <strong>Prevention</strong>
+                <span>Annual flu vaccine</span>
+              </div>
+            </div>
+            <div class="detail-item">
+              <i class="fas fa-capsules"></i>
+              <div>
+                <strong>Treatment</strong>
+                <span>Antiviral meds, rest</span>
+              </div>
+            </div>
+          </div>
+          
+          <button class="learn-more-btn" onclick="showConditionDetails('flu')">
+            Learn More <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Allergies Card -->
+      <div class="condition-card-enhanced" data-category="immune">
+        <div class="card-header" style="background: linear-gradient(135deg, #7a5bbf, #4a2c7a);">
+          <div class="card-icon">
+            <i class="fas fa-allergies"></i>
+          </div>
+          <h3>Allergies</h3>
+          <span class="condition-badge chronic">Chronic</span>
+        </div>
+        <div class="card-body">
+          <p class="condition-desc">Immune system reaction to foreign substances like pollen, dust, or pet dander.</p>
+          
+          <div class="symptom-chips">
+            <span class="chip"><i class="fas fa-wind"></i> Sneezing</span>
+            <span class="chip"><i class="fas fa-eye"></i> Itchy eyes</span>
+            <span class="chip"><i class="fas fa-tint"></i> Watery eyes</span>
+            <span class="chip"><i class="fas fa-nose"></i> Runny nose</span>
+          </div>
+          
+          <div class="condition-details">
+            <div class="detail-item">
+              <i class="fas fa-seedling"></i>
+              <div>
+                <strong>Common Triggers</strong>
+                <span>Pollen, dust, pet dander</span>
+              </div>
+            </div>
+            <div class="detail-item">
+              <i class="fas fa-capsules"></i>
+              <div>
+                <strong>Treatment</strong>
+                <span>Antihistamines, avoidance</span>
+              </div>
+            </div>
+          </div>
+          
+          <button class="learn-more-btn" onclick="showConditionDetails('allergies')">
+            Learn More <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hay Fever Card -->
+      <div class="condition-card-enhanced" data-category="immune respiratory">
+        <div class="card-header" style="background: linear-gradient(135deg, #b19cd9, #8a6fc9);">
+          <div class="card-icon">
+            <i class="fas fa-leaf"></i>
+          </div>
+          <h3>Hay Fever</h3>
+          <span class="condition-badge seasonal">Seasonal</span>
+        </div>
+        <div class="card-body">
+          <p class="condition-desc">An allergic reaction to pollen, typically causing symptoms during spring and summer.</p>
+          
+          <div class="symptom-chips">
+            <span class="chip"><i class="fas fa-wind"></i> Sneezing</span>
+            <span class="chip"><i class="fas fa-eye"></i> Itchy eyes</span>
+            <span class="chip"><i class="fas fa-nose"></i> Blocked nose</span>
+            <span class="chip"><i class="fas fa-head-side-cough"></i> Itchy throat</span>
+          </div>
+          
+          <div class="condition-details">
+            <div class="detail-item">
+              <i class="fas fa-calendar-alt"></i>
+              <div>
+                <strong>Season</strong>
+                <span>Spring & Summer</span>
+              </div>
+            </div>
+            <div class="detail-item">
+              <i class="fas fa-capsules"></i>
+              <div>
+                <strong>Treatment</strong>
+                <span>Antihistamines, nasal sprays</span>
+              </div>
+            </div>
+          </div>
+          
+          <button class="learn-more-btn" onclick="showConditionDetails('hayfever')">
+            Learn More <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Asthma Card -->
+      <div class="condition-card-enhanced" data-category="respiratory immune">
+        <div class="card-header" style="background: linear-gradient(135deg, #c8b3ff, #9b7fd2);">
+          <div class="card-icon">
+            <i class="fas fa-lungs"></i>
+          </div>
+          <h3>Asthma</h3>
+          <span class="condition-badge chronic">Chronic</span>
+        </div>
+        <div class="card-body">
+          <p class="condition-desc">A condition where airways narrow and swell, making breathing difficult.</p>
+          
+          <div class="symptom-chips">
+            <span class="chip"><i class="fas fa-lungs"></i> Wheezing</span>
+            <span class="chip"><i class="fas fa-wind"></i> Shortness of breath</span>
+            <span class="chip"><i class="fas fa-head-side-cough"></i> Coughing</span>
+            <span class="chip"><i class="fas fa-chevron-circle-down"></i> Chest tightness</span>
+          </div>
+          
+          <div class="condition-details">
+            <div class="detail-item">
+              <i class="fas fa-exclamation-triangle"></i>
+              <div>
+                <strong>Triggers</strong>
+                <span>Allergens, exercise, cold air</span>
+              </div>
+            </div>
+            <div class="detail-item">
+              <i class="fas fa-capsules"></i>
+              <div>
+                <strong>Treatment</strong>
+                <span>Inhalers, steroids</span>
+              </div>
+            </div>
+          </div>
+          
+          <button class="learn-more-btn" onclick="showConditionDetails('asthma')">
+            Learn More <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Eczema Card -->
+      <div class="condition-card-enhanced" data-category="skin immune">
+        <div class="card-header" style="background: linear-gradient(135deg, #9b7fd2, #6b4e9e);">
+          <div class="card-icon">
+            <i class="fas fa-hand-holding-heart"></i>
+          </div>
+          <h3>Eczema</h3>
+          <span class="condition-badge chronic">Chronic</span>
+        </div>
+        <div class="card-body">
+          <p class="condition-desc">A condition that makes skin red, itchy, and inflamed. Common in children.</p>
+          
+          <div class="symptom-chips">
+            <span class="chip"><i class="fas fa-hand"></i> Itchy skin</span>
+            <span class="chip"><i class="fas fa-tint"></i> Dry skin</span>
+            <span class="chip"><i class="fas fa-circle"></i> Red patches</span>
+            <span class="chip"><i class="fas fa-hand-middle-finger"></i> Cracked skin</span>
+          </div>
+          
+          <div class="condition-details">
+            <div class="detail-item">
+              <i class="fas fa-exclamation-triangle"></i>
+              <div>
+                <strong>Triggers</strong>
+                <span>Irritants, stress, allergens</span>
+              </div>
+            </div>
+            <div class="detail-item">
+              <i class="fas fa-capsules"></i>
+              <div>
+                <strong>Treatment</strong>
+                <span>Moisturizers, steroids</span>
+              </div>
+            </div>
+          </div>
+          
+          <button class="learn-more-btn" onclick="showConditionDetails('eczema')">
+            Learn More <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Gastroenteritis Card -->
+      <div class="condition-card-enhanced" data-category="digestive viral">
+        <div class="card-header" style="background: linear-gradient(135deg, #7a5bbf, #4a2c7a);">
+          <div class="card-icon">
+            <i class="fas fa-stomach"></i>
+          </div>
+          <h3>Stomach Flu</h3>
+          <span class="condition-badge">Common</span>
+        </div>
+        <div class="card-body">
+          <p class="condition-desc">Inflammation of stomach and intestines caused by a virus. Also called gastroenteritis.</p>
+          
+          <div class="symptom-chips">
+            <span class="chip"><i class="fas fa-water"></i> Diarrhea</span>
+            <span class="chip"><i class="fas fa-vomit"></i> Vomiting</span>
+            <span class="chip"><i class="fas fa-stomach"></i> Stomach pain</span>
+            <span class="chip"><i class="fas fa-thermometer-half"></i> Nausea</span>
+          </div>
+          
+          <div class="condition-details">
+            <div class="detail-item">
+              <i class="fas fa-clock"></i>
+              <div>
+                <strong>Duration</strong>
+                <span>2-3 days</span>
+              </div>
+            </div>
+            <div class="detail-item">
+              <i class="fas fa-tint"></i>
+              <div>
+                <strong>Treatment</strong>
+                <span>Hydration, rest, BRAT diet</span>
+              </div>
+            </div>
+          </div>
+          
+          <button class="learn-more-btn" onclick="showConditionDetails('gastroenteritis')">
+            Learn More <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Migraine Card -->
+      <div class="condition-card-enhanced" data-category="neurological">
+        <div class="card-header" style="background: linear-gradient(135deg, #b19cd9, #7a5bbf);">
+          <div class="card-icon">
+            <i class="fas fa-head-side-brain"></i>
+          </div>
+          <h3>Migraine</h3>
+          <span class="condition-badge chronic">Chronic</span>
+        </div>
+        <div class="card-body">
+          <p class="condition-desc">Intense throbbing headache, often with sensitivity to light and sound.</p>
+          
+          <div class="symptom-chips">
+            <span class="chip"><i class="fas fa-head-side"></i> Throbbing pain</span>
+            <span class="chip"><i class="fas fa-sun"></i> Light sensitivity</span>
+            <span class="chip"><i class="fas fa-volume-up"></i> Sound sensitivity</span>
+            <span class="chip"><i class="fas fa-eye"></i> Visual aura</span>
+          </div>
+          
+          <div class="condition-details">
+            <div class="detail-item">
+              <i class="fas fa-exclamation-triangle"></i>
+              <div>
+                <strong>Triggers</strong>
+                <span>Stress, hormones, foods</span>
+              </div>
+            </div>
+            <div class="detail-item">
+              <i class="fas fa-capsules"></i>
+              <div>
+                <strong>Treatment</strong>
+                <span>Pain relief, dark room</span>
+              </div>
+            </div>
+          </div>
+          
+          <button class="learn-more-btn" onclick="showConditionDetails('migraine')">
+            Learn More <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sore Throat Card -->
+      <div class="condition-card-enhanced" data-category="respiratory viral">
+        <div class="card-header" style="background: linear-gradient(135deg, #8a6fc9, #6b4e9e);">
+          <div class="card-icon">
+            <i class="fas fa-throat"></i>
+          </div>
+          <h3>Sore Throat</h3>
+          <span class="condition-badge">Common</span>
+        </div>
+        <div class="card-body">
+          <p class="condition-desc">Pain, scratchiness or irritation of the throat that often worsens when swallowing.</p>
+          
+          <div class="symptom-chips">
+            <span class="chip"><i class="fas fa-fire"></i> Pain when swallowing</span>
+            <span class="chip"><i class="fas fa-hand"></i> Scratchiness</span>
+            <span class="chip"><i class="fas fa-microphone-alt"></i> Hoarse voice</span>
+            <span class="chip"><i class="fas fa-thermometer-half"></i> Swollen glands</span>
+          </div>
+          
+          <div class="condition-details">
+            <div class="detail-item">
+              <i class="fas fa-clock"></i>
+              <div>
+                <strong>Duration</strong>
+                <span>5-7 days</span>
+              </div>
+            </div>
+            <div class="detail-item">
+              <i class="fas fa-capsules"></i>
+              <div>
+                <strong>Treatment</strong>
+                <span>Honey, lozenges, rest</span>
+              </div>
+            </div>
+          </div>
+          
+          <button class="learn-more-btn" onclick="showConditionDetails('sore-throat')">
+            Learn More <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="conditions-stats">
+      <div class="stat-item">
+        <i class="fas fa-clipboard-list"></i>
+        <div>
+          <span class="stat-number">10</span>
+          <span class="stat-label">Conditions</span>
+        </div>
+      </div>
+      <div class="stat-item">
+        <i class="fas fa-check-circle"></i>
+        <div>
+          <span class="stat-number">100%</span>
+          <span class="stat-label">NHS Aligned</span>
+        </div>
+      </div>
+      <div class="stat-item">
+        <i class="fas fa-clock"></i>
+        <div>
+          <span class="stat-number">24/7</span>
+          <span class="stat-label">Available</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- NHS Disclaimer -->
+    <div class="nhs-disclaimer">
+      <i class="fas fa-info-circle"></i>
+      <p>Always consult with a healthcare professional for proper diagnosis and treatment. Information is regularly updated following NHS guidelines.</p>
+    </div>
+  </div>
+</section>
+ 
+<!-- ================= REMEDIES ================= -->
+<section id="remedies" class="page">
+  <div class="page-container remedies-clean">
+
+    <h2><i class="fas fa-house-medical"></i> Self-care and treatments at home</h2> 
+     <!-- TEXT BELOW -->
+    <div class="remedies-text">
+      <p>
+        Self-care is about keeping fit and healthy, understanding when you can look after yourself,
+        when a pharmacist can help, and when to get advice from your GP or another health professional.
+      </p>
+
+    <!-- IMAGE FIRST -->
+    <div class="remedies-image-top">
+      <img src="https://i.postimg.cc/pdFRkwHQ/Chat-GPT-Image-Apr-1-2026-03-37-38-PM.png" alt="Who can help best">
+    </div>
+
+      <p>
+        Below is some guidance on how to manage common health conditions at home before seeking medical advice.
+      </p>
+    </div>
+
+    <!-- BUTTON -->
+    <div class="remedies-link">
+      <a href="https://elht.nhs.uk/patients/self-care-and-treatments-home"
+         target="_blank"
+         class="primary-btn">
+        <i class="fas fa-arrow-up-right-from-square"></i>
+        View NHS Self-Care Advice
+      </a>
+    </div>
+
+  </div>
+</section>
+<!-- ================= Educational VIDEOS ================= -->
+<section id="videos" class="page">
+  <div class="page-container">
+    <h2>Educational Videos</h2>
+    <p class="page-subtitle">Trusted health and wellness videos</p>
+    <div class="videos-grid">
+      <!-- Treat Common Cold - TED-Ed -->
+      <div class="video-card" onclick="openVideo('oQWmagZmogQ')">
+        <div class="video-placeholder" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://img.youtube.com/vi/oQWmagZmogQ/maxresdefault.jpg'); background-size: cover; background-position: center;">
+          <i class="fas fa-play-circle"></i>
+        </div>
+        <h3>What's the best way to treat the common cold?</h3>
+        <p>TED-Ed explains effective ways to treat cold symptoms and speed up recovery.</p>
+      </div>
+
+      <!-- Why is it so hard to cure the cold? - TED-Ed -->
+      <div class="video-card" onclick="openVideo('LsqCA50d7BM')">
+        <div class="video-placeholder" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://img.youtube.com/vi/LsqCA50d7BM/maxresdefault.jpg'); background-size: cover; background-position: center;">
+          <i class="fas fa-play-circle"></i>
+        </div>
+        <h3>Why is it so hard to cure the common cold?</h3>
+        <p>Understand why cold viruses are difficult to treat and what science says about them.</p>
+      </div>
+
+      <!-- Video 3 -->
+      <div class="video-card" onclick="openVideo('TsJ49Np3HS0')">
+        <div class="video-placeholder" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://img.youtube.com/vi/TsJ49Np3HS0/maxresdefault.jpg'); background-size: cover; background-position: center;">
+          <i class="fas fa-play-circle"></i>
+        </div>
+        <h3>Health Education Video</h3>
+        <p>Educational content about health and wellness.</p>
+      </div>
+
+      <!-- Video 4 -->
+      <div class="video-card" onclick="openVideo('gkc48wRXy6o')">
+        <div class="video-placeholder" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://img.youtube.com/vi/gkc48wRXy6o/maxresdefault.jpg'); background-size: cover; background-position: center;">
+          <i class="fas fa-play-circle"></i>
+        </div>
+        <h3>Health Tips</h3>
+        <p>Useful health tips for everyday wellness.</p>
+      </div>
+
+      <!-- Video 5 -->
+      <div class="video-card" onclick="openVideo('pvfDLIsrkjo')">
+        <div class="video-placeholder" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://img.youtube.com/vi/pvfDLIsrkjo/maxresdefault.jpg'); background-size: cover; background-position: center;">
+          <i class="fas fa-play-circle"></i>
+        </div>
+        <h3>Wellness Guide</h3>
+        <p>Learn about maintaining good health naturally.</p>
+      </div>
+
+      <!-- Video 6 -->
+      <div class="video-card" onclick="openVideo('-HkkQoxmXkk')">
+        <div class="video-placeholder" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://img.youtube.com/vi/-HkkQoxmXkk/maxresdefault.jpg'); background-size: cover; background-position: center;">
+          <i class="fas fa-play-circle"></i>
+        </div>
+        <h3>Health Education</h3>
+        <p>Important health information for better living.</p>
+      </div>
+
+      <!-- Video 7 -->
+      <div class="video-card" onclick="openVideo('fjCOxjmVBC4')">
+        <div class="video-placeholder" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://img.youtube.com/vi/fjCOxjmVBC4/maxresdefault.jpg'); background-size: cover; background-position: center;">
+          <i class="fas fa-play-circle"></i>
+        </div>
+        <h3>Medical Insights</h3>
+        <p>Expert advice on common health concerns.</p>
+      </div>
+
+      <!-- Video 8 -->
+      <div class="video-card" onclick="openVideo('7H0qAqXR-fw')">
+        <div class="video-placeholder" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://img.youtube.com/vi/7H0qAqXR-fw/maxresdefault.jpg'); background-size: cover; background-position: center;">
+          <i class="fas fa-play-circle"></i>
+        </div>
+        <h3>Health Awareness</h3>
+        <p>Important health awareness content.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="footer-header">
+      <h2>Welcome to ConditionCureEngine</h2>
+      <p>Your trusted health companion</p>
+    </div>
+
+    <div class="footer-content">
+      <div class="footer-left">
+        <p>
+          Accurate, responsive symptom checking at your fingertips.
+          Get health guidance instantly, wherever you are.
+        </p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-x-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-center">
+        <h3>Quick Links</h3>
+        <div class="quick-links">
+          <a href="#" data-page="home" class="active">Home</a>
+          <a href="#" data-page="checker">Symptom Checker</a>
+          <a href="#" data-page="conditions">Conditions</a>
+          <a href="#" data-page="remedies">Remedies</a>
+          <a href="#" data-page="videos">Educational Videos</a>
+          <a href="#" data-page="help">Help</a>
+        </div>
+      </div>
+
+      <div class="footer-right">
+        <h3>Contact & Support</h3>
+        <button class="chat-btn">
+          <i class="fas fa-comment-medical"></i> Chat Now
+        </button>
+        <p class="email">
+          <i class="fas fa-envelope"></i>
+          K2332363@kingston.ac.uk
+        </p>
+        <p class="phone">
+          <i class="fas fa-phone"></i>
+          Emergency: 999
+        </p>
+      </div>
+    </div>
+
+    <div class="clinical-notice">
+      <h4><i class="fas fa-exclamation-triangle"></i> Clinical Safety Notice</h4>
+      <p>
+        This tool follows NHS clinical guidelines but is not a substitute
+        for professional medical advice. If you're experiencing a medical
+        emergency, call 999 immediately. Always consult with a healthcare
+        professional for proper diagnosis and treatment.
+      </p>
+      <p class="copyright">
+        &copy; 2025 ConditionCureEngine. For educational purposes only.
+      </p>
+    </div>
+  </footer>
+    <script src="script.js"></script>
+
+</body>
+</html>
