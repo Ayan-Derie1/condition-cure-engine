@@ -366,6 +366,21 @@ body {
   gap: 12px;
   margin-top: 15px;
 }
+#durationInput {
+  width: 100%;
+  max-width: 300px;
+  padding: 12px 15px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.3s;
+  background: white;
+}
+
+#durationInput:focus {
+  border-color: #A24DF5;
+  outline: none;
+}
 
 .symptom-option {
   display: flex;
@@ -1228,7 +1243,7 @@ body {
 }
 
 /* Optional soft page background */
-#remedies.page {
+#remedies. page {
   background: linear-gradient(180deg, #fcfaff 0%, #f7f2ff 100%);
 }
 
