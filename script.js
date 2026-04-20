@@ -15,18 +15,19 @@ document.addEventListener('DOMContentLoaded', function () {
   if (assessBtn) {
     assessBtn.addEventListener('click', function () {
       const ageValue = document.getElementById('ageInput').value;
+      const duration = document.getElementById('durationInput').value;
       const selectedSymptoms = Array.from(document.querySelectorAll('input[type="checkbox"]:checked'))
         .map(cb => cb.value);
 
       const age = parseInt(ageValue, 10);
 
-if (!ageValue || Number.isNaN(age) || age < 1 || age > 120 || selectedSymptoms.length === 0) {
-  showResult("⚠️ Please enter a valid age between 1 and 120 and select at least one symptom.");
-  return;
-}
+      if (!ageValue || Number.isNaN(age) || age < 1 || age > 120 || !duration || selectedSymptoms.length === 0) {
+        showResult("⚠️ Please enter a valid age between 1 and 120, select how long you have been sick, and select at least one symptom.");
+        return;
+      }
 
-const assessment = assessSymptoms(age, selectedSymptoms);
-showResult(assessment);
+      const assessment = assessSymptoms(age, duration, selectedSymptoms);
+      showResult(assessment);
     });
   }
 
@@ -52,19 +53,13 @@ showResult(assessment);
     URL.revokeObjectURL(url);
   });
 
-  // Initialize video modal
   createVideoModal();
-  
-  // Keyboard escape to close video
+
   document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') {
-      closeVideoModal();
-    }
+    if (e.key === 'Escape') closeVideoModal();
   });
 
-  // Initialize conditions page if it exists
   if (document.getElementById('conditions')) {
-    // Small delay to ensure DOM is fully loaded
     setTimeout(initConditionsPage, 200);
   }
 });
@@ -81,49 +76,20 @@ function switchPage(pageId) {
     if (link.getAttribute('data-page') === pageId) link.classList.add('active');
   });
 
-  // Close video if open when switching pages
   closeVideoModal();
 
-  // Initialize page-specific features
-  if (pageId === 'videos') {
-    setTimeout(initVideoCards, 100);
-  }
-  
-  if (pageId === 'conditions') {
-    setTimeout(initConditionsPage, 100);
-  }
+  if (pageId === 'videos') setTimeout(initVideoCards, 100);
+  if (pageId === 'conditions') setTimeout(initConditionsPage, 100);
 
   window.scrollTo(0, 0);
 }
 
 // ============ SYMPTOM ASSESSMENT ============
-function assessSymptoms(age, symptoms) {
-  const mildSymptoms = [
-    "Headache",
-    "Mild fever",
-    "Cough",
-    "Sore throat",
-    "Runny nose",
-    "Fatigue",
-    "Nausea"
-  ];
+function assessSymptoms(age, duration, symptoms) {
 
-  const moderateSymptoms = [
-    "Dizziness",
-    "Vomiting",
-    "Diarrhoea",
-    "Abdominal pain",
-    "Persistent fever",
-    "Worsening headache"
-  ];
-
-  const urgentSymptoms = [
-    "Chest pain",
-    "Shortness of breath",
-    "Coughing up blood",
-    "Seizure",
-    "Severe sudden abdominal pain"
-  ];
+  const mildSymptoms = ["Headache","Mild fever","Cough","Sore throat","Runny nose","Fatigue","Nausea"];
+  const moderateSymptoms = ["Dizziness","Vomiting","Diarrhoea","Abdominal pain","Persistent fever","Worsening headache"];
+  const urgentSymptoms = ["Chest pain","Shortness of breath","Coughing up blood","Seizure","Severe sudden abdominal pain"];
 
   const selectedMild = symptoms.filter(s => mildSymptoms.includes(s));
   const selectedModerate = symptoms.filter(s => moderateSymptoms.includes(s));
@@ -133,85 +99,85 @@ function assessSymptoms(age, symptoms) {
   let triage = "";
   let advice = "";
 
-  // 🚨 VERY YOUNG CHILD HARD STOP (NEW)
   if (age <= 2 && selectedUrgent.length > 0) {
     alert("🚨 EMERGENCY: A very young child has dangerous symptoms.\n\nCall 999 immediately.");
-
-    return "🚨 EMERGENCY – CALL 999 IMMEDIATELY\n\nA child under 2 has reported dangerous symptoms. Immediate medical attention is required.";
+    return "🚨 EMERGENCY – CALL 999 IMMEDIATELY\n\nA child under 2 has reported dangerous symptoms.";
   }
 
-  // 🚨 CHILD SAFETY
   if (age < 10 && selectedUrgent.length > 0) {
-    explanation =
-      "A child under 10 has reported urgent symptoms. Children can deteriorate quickly, so immediate medical attention is required.";
-
-    triage = "🚨 EMERGENCY – CALL 999 IMMEDIATELY";
-
-    advice =
-      "Please seek emergency medical care immediately.";
-  }
-
-  else if (age < 10 && selectedModerate.length > 0) {
-    explanation =
-      "A child under 10 has reported moderate symptoms. These should be reviewed promptly to ensure safety.";
-
-    triage = "⚠️ URGENT – CONTACT GP / NHS 111";
-
-    advice =
-      "Please contact NHS 111 or your GP as soon as possible.";
-  }
-
-  // 🚨 NORMAL URGENT
-  else if (selectedUrgent.length > 0) {
-    explanation =
-      "Urgent symptoms were selected. These may indicate a serious condition.";
-
+    explanation = "A child under 10 has urgent symptoms.";
     triage = "🚨 EMERGENCY – CALL 999";
-
-    advice =
-      "Seek immediate emergency medical care.";
+    advice = "Seek emergency care immediately.";
   }
-
-  // 🩺 MODERATE
+  else if (age < 10 && selectedModerate.length > 0) {
+    explanation = "A child under 10 has moderate symptoms.";
+    triage = "⚠️ URGENT – CONTACT GP / NHS 111";
+    advice = "Contact NHS 111 or your GP.";
+  }
+  else if (selectedUrgent.length > 0) {
+    explanation = "Urgent symptoms detected.";
+    triage = "🚨 EMERGENCY – CALL 999";
+    advice = "Seek immediate care.";
+  }
   else if (selectedModerate.length > 0) {
-    explanation =
-      "These symptoms may require medical review.";
-
+    explanation = "Moderate symptoms detected.";
     triage = "⚠️ GP / NHS 111 ADVISED";
-
-    advice =
-      "Contact your GP or NHS 111.";
+    advice = "Contact your GP.";
   }
-
-  // ✅ MILD
   else if (selectedMild.length > 0) {
-    explanation =
-      "These symptoms are usually mild.";
-
+    explanation = "Mild symptoms detected.";
     triage = "✅ SELF-CARE";
-
-    advice =
-      "Rest, stay hydrated, and monitor symptoms.";
+    advice = "Rest and monitor symptoms.";
   }
-
-  // ⚠️ FALLBACK
   else {
-    explanation =
-      "Unable to determine severity.";
-
+    explanation = "Unable to determine severity.";
     triage = "⚠️ SEEK ADVICE";
-
-    advice =
-      "Contact NHS 111 if unsure.";
+    advice = "Contact NHS 111.";
   }
 
+  // Duration rule
+  if ((duration === "More than 1 week" || duration === "More than 2 weeks") && selectedUrgent.length === 0) {
+    explanation += " Symptoms lasting longer than expected.";
+    triage = "⚠️ GP / NHS 111 ADVISED";
+    advice = "Symptoms lasting over a week should be checked.";
+  }
+
+  // ===== EXPLAINABLE AI SECTION =====
+  let reasoning = "How we reached this assessment:\n";
+
+  if (selectedMild.includes("Cough") || selectedMild.includes("Mild fever")) {
+    reasoning += "• Since you reported a fever or cough, we are considering respiratory infections.\n";
+  }
+
+  if (selectedUrgent.includes("Shortness of breath")) {
+    reasoning += "• Breathing symptoms help detect serious conditions like pneumonia.\n";
+  }
+
+  if (selectedUrgent.includes("Chest pain")) {
+    reasoning += "• Chest pain may indicate serious heart or lung conditions.\n";
+  }
+
+  if (selectedModerate.length > 0) {
+    reasoning += "• Moderate symptoms suggest medical review may be needed.\n";
+  }
+
+  if (selectedMild.length > 0 && selectedModerate.length === 0 && selectedUrgent.length === 0) {
+    reasoning += "• Symptoms appear mild and likely self-limiting.\n";
+  }
+
+  if (duration === "More than 1 week" || duration === "More than 2 weeks") {
+    reasoning += "• Longer duration increases need for medical advice.\n";
+  }
+
+  // ===== OUTPUT =====
   let result = "SYMPTOM ASSESSMENT SUMMARY\n\n";
-  result += "Age: " + age + "\n\n";
+  result += "Age: " + age + "\n";
+  result += "How long have you been sick: " + duration + "\n\n";
 
   result += "Selected symptoms:\n";
   symptoms.forEach(s => result += "• " + s + "\n");
 
-  result += "\nExplanation:\n" + explanation + "\n\n";
+  result += "\n" + reasoning + "\n";
   result += "Recommendation:\n" + triage + "\n\n";
   result += "Advice:\n" + advice + "\n";
 
@@ -225,185 +191,4 @@ function showResult(text) {
   resultText.textContent = text;
   resultContainer.style.display = 'block';
   resultContainer.scrollIntoView({ behavior: 'smooth' });
-}
-
-// ============ VIDEO PLAYER FUNCTIONS ============
-
-// YouTube video player function
-function openVideo(videoId) {
-  let modal = document.getElementById('videoModal');
-  const player = document.getElementById('videoPlayer');
-  
-  if (!modal || !player) {
-    createVideoModal();
-    modal = document.getElementById('videoModal');
-  }
-  
-  // Construct YouTube embed URL with parameters for better experience
-  player.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&showinfo=1&enablejsapi=1`;
-  
-  modal.style.display = 'block';
-  document.body.style.overflow = 'hidden'; // Prevent background scrolling
-}
-
-// Alternative function if you have full URLs
-function openVideo_Custom(videoUrl) {
-  let modal = document.getElementById('videoModal');
-  const player = document.getElementById('videoPlayer');
-  
-  if (!modal || !player) {
-    createVideoModal();
-    modal = document.getElementById('videoModal');
-  }
-  
-  // Extract video ID if it's a full YouTube URL
-  let videoId = videoUrl;
-  if (videoUrl.includes('youtube.com/watch?v=')) {
-    videoId = videoUrl.split('v=')[1].split('&')[0];
-  } else if (videoUrl.includes('youtu.be/')) {
-    videoId = videoUrl.split('youtu.be/')[1].split('?')[0];
-  } else if (videoUrl.includes('youtube.com/embed/')) {
-    videoId = videoUrl.split('embed/')[1].split('?')[0];
-  }
-  
-  player.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&showinfo=1`;
-  
-  modal.style.display = 'block';
-  document.body.style.overflow = 'hidden';
-}
-
-function closeVideoModal() {
-  const modal = document.getElementById('videoModal');
-  const player = document.getElementById('videoPlayer');
-  
-  if (player) player.src = ''; // Stop video
-  if (modal) modal.style.display = 'none';
-  document.body.style.overflow = 'auto'; // Restore scrolling
-}
-
-// Create video modal dynamically if it doesn't exist
-function createVideoModal() {
-  // Check if modal already exists
-  if (document.getElementById('videoModal')) return;
-  
-  const modalHTML = `
-    <div id="videoModal" class="video-modal">
-      <div class="video-modal-content">
-        <span class="video-close" onclick="closeVideoModal()">&times;</span>
-        <iframe id="videoPlayer" width="100%" height="100%" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-      </div>
-    </div>
-  `;
-  
-  document.body.insertAdjacentHTML('beforeend', modalHTML);
-  
-  // Add click outside to close
-  setTimeout(() => {
-    const modal = document.getElementById('videoModal');
-    if (modal) {
-      modal.addEventListener('click', function(e) {
-        if (e.target === modal) {
-          closeVideoModal();
-        }
-      });
-    }
-  }, 100);
-}
-
-// Initialize video cards when videos page is loaded
-function initVideoCards() {
-  const videoCards = document.querySelectorAll('.video-card');
-  videoCards.forEach(card => {
-    card.style.cursor = 'pointer';
-    // Ensure card has pointer cursor
-    if (!card.getAttribute('onclick')) {
-      console.warn('Video card missing onclick attribute');
-    }
-  });
-}
-
-// ============ CONDITIONS PAGE FUNCTIONS ============
-
-// Initialize conditions page with search and filter
-function initConditionsPage() {
-  console.log('Initializing conditions page...');
-  
-  const searchInput = document.getElementById('conditionSearch');
-  const filterButtons = document.querySelectorAll('.filter-btn');
-  const conditionCards = document.querySelectorAll('.condition-card-enhanced');
-
-  if (searchInput) {
-    // Remove any existing listeners to prevent duplicates
-    const newSearchInput = searchInput.cloneNode(true);
-    searchInput.parentNode.replaceChild(newSearchInput, searchInput);
-    
-    newSearchInput.addEventListener('input', function() {
-      const searchTerm = this.value.toLowerCase();
-      
-      conditionCards.forEach(card => {
-        const title = card.querySelector('h3')?.textContent.toLowerCase() || '';
-        const desc = card.querySelector('.condition-desc')?.textContent.toLowerCase() || '';
-        
-        if (title.includes(searchTerm) || desc.includes(searchTerm)) {
-          card.style.display = 'block';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    });
-  }
-
-  filterButtons.forEach(btn => {
-    // Remove any existing listeners
-    const newBtn = btn.cloneNode(true);
-    btn.parentNode.replaceChild(newBtn, btn);
-    
-    newBtn.addEventListener('click', function() {
-      // Remove active class from all buttons
-      filterButtons.forEach(b => b.classList.remove('active'));
-      this.classList.add('active');
-      
-      const filter = this.getAttribute('data-filter');
-      
-      conditionCards.forEach(card => {
-        const categories = card.getAttribute('data-category') || '';
-        if (filter === 'all' || categories.includes(filter)) {
-          card.style.display = 'block';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    });
-  });
-}
-
-// Show condition details from NHS website
-function showConditionDetails(condition) {
-  // NHS information pages for different conditions
-  const nhsLinks = {
-    'cold': 'https://www.nhs.uk/conditions/common-cold/',
-    'flu': 'https://www.nhs.uk/conditions/flu/',
-    'allergies': 'https://www.nhs.uk/conditions/allergies/',
-    'allergy': 'https://www.nhs.uk/conditions/allergies/',
-    'headache': 'https://www.nhs.uk/conditions/headaches/',
-    'sore-throat': 'https://www.nhs.uk/conditions/sore-throat/',
-    'cough': 'https://www.nhs.uk/conditions/cough/',
-    'hayfever': 'https://www.nhs.uk/conditions/hay-fever/',
-    'asthma': 'https://www.nhs.uk/conditions/asthma/',
-    'eczema': 'https://www.nhs.uk/conditions/atopic-eczema/'
-  };
-  
-  // Convert condition to lowercase for matching
-  const conditionKey = condition.toLowerCase();
-  
-  // Get the link for the condition, or use a default search
-  const link = nhsLinks[conditionKey] || `https://www.nhs.uk/search/?q=${encodeURIComponent(condition)}`;
-  
-  // Open in a new tab
-  window.open(link, '_blank');
-}
-
-// Auto-initialize conditions page if already visible
-if (document.getElementById('conditions') && document.getElementById('conditions').classList.contains('active')) {
-  setTimeout(initConditionsPage, 200);
 }
