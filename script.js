@@ -86,10 +86,32 @@ function switchPage(pageId) {
 
 // ============ SYMPTOM ASSESSMENT ============
 function assessSymptoms(age, duration, symptoms) {
+  const mildSymptoms = [
+    "Headache",
+    "Mild fever",
+    "Cough",
+    "Sore throat",
+    "Runny nose",
+    "Fatigue",
+    "Nausea"
+  ];
 
-  const mildSymptoms = ["Headache","Mild fever","Cough","Sore throat","Runny nose","Fatigue","Nausea"];
-  const moderateSymptoms = ["Dizziness","Vomiting","Diarrhoea","Abdominal pain","Persistent fever","Worsening headache"];
-  const urgentSymptoms = ["Chest pain","Shortness of breath","Coughing up blood","Seizure","Severe sudden abdominal pain"];
+  const moderateSymptoms = [
+    "Dizziness",
+    "Vomiting",
+    "Diarrhoea",
+    "Abdominal pain",
+    "Persistent fever",
+    "Worsening headache"
+  ];
+
+  const urgentSymptoms = [
+    "Chest pain",
+    "Shortness of breath",
+    "Coughing up blood",
+    "Seizure",
+    "Severe sudden abdominal pain"
+  ];
 
   const selectedMild = symptoms.filter(s => mildSymptoms.includes(s));
   const selectedModerate = symptoms.filter(s => moderateSymptoms.includes(s));
@@ -101,73 +123,80 @@ function assessSymptoms(age, duration, symptoms) {
 
   if (age <= 2 && selectedUrgent.length > 0) {
     alert("🚨 EMERGENCY: A very young child has dangerous symptoms.\n\nCall 999 immediately.");
-    return "🚨 EMERGENCY – CALL 999 IMMEDIATELY\n\nA child under 2 has reported dangerous symptoms.";
+    return "🚨 EMERGENCY – CALL 999 IMMEDIATELY\n\nA child under 2 has reported dangerous symptoms. Immediate medical attention is required.";
   }
 
   if (age < 10 && selectedUrgent.length > 0) {
-    explanation = "A child under 10 has urgent symptoms.";
+    explanation = "This recommendation was given because a child under 10 has reported urgent symptoms, and children can deteriorate quickly.";
     triage = "🚨 EMERGENCY – CALL 999";
     advice = "Seek emergency care immediately.";
   }
   else if (age < 10 && selectedModerate.length > 0) {
-    explanation = "A child under 10 has moderate symptoms.";
+    explanation = "This recommendation was given because moderate symptoms in a child should be reviewed promptly for safety.";
     triage = "⚠️ URGENT – CONTACT GP / NHS 111";
     advice = "Contact NHS 111 or your GP.";
   }
   else if (selectedUrgent.length > 0) {
-    explanation = "Urgent symptoms detected.";
+    explanation = "This recommendation was given because one or more urgent symptoms were selected and these may indicate a serious condition.";
     triage = "🚨 EMERGENCY – CALL 999";
     advice = "Seek immediate care.";
   }
   else if (selectedModerate.length > 0) {
-    explanation = "Moderate symptoms detected.";
+    explanation = "This recommendation was given because your symptoms may require medical review, even though they are not currently classed as an emergency.";
     triage = "⚠️ GP / NHS 111 ADVISED";
     advice = "Contact your GP.";
   }
   else if (selectedMild.length > 0) {
-    explanation = "Mild symptoms detected.";
+    explanation = "This recommendation was given because your symptoms appear mild and are often managed with self-care and monitoring.";
     triage = "✅ SELF-CARE";
     advice = "Rest and monitor symptoms.";
   }
   else {
-    explanation = "Unable to determine severity.";
+    explanation = "This recommendation was given because the system could not confidently determine a single severity level from the symptoms selected.";
     triage = "⚠️ SEEK ADVICE";
     advice = "Contact NHS 111.";
   }
 
   // Duration rule
   if ((duration === "More than 1 week" || duration === "More than 2 weeks") && selectedUrgent.length === 0) {
-    explanation += " Symptoms lasting longer than expected.";
+    explanation = "This recommendation was given because symptoms lasting longer than expected may need further assessment by a healthcare professional.";
     triage = "⚠️ GP / NHS 111 ADVISED";
     advice = "Symptoms lasting over a week should be checked.";
   }
 
   // ===== EXPLAINABLE AI SECTION =====
-  let reasoning = "How we reached this assessment:\n";
+  let reasoning = "Clinical reasoning:\n\n";
+  let explanationText = "";
 
-  if (selectedMild.includes("Cough") || selectedMild.includes("Mild fever")) {
-    reasoning += "• Since you reported a fever or cough, we are considering respiratory infections.\n";
+  if (symptoms.includes("Mild fever") && symptoms.includes("Cough")) {
+    explanationText += "Since you reported a fever and a cough, we are considering possible respiratory infections. ";
   }
 
-  if (selectedUrgent.includes("Shortness of breath")) {
-    reasoning += "• Breathing symptoms help detect serious conditions like pneumonia.\n";
+  if (symptoms.includes("Shortness of breath")) {
+    explanationText += "The questions about your breathing help us rule out more serious conditions such as pneumonia or severe respiratory illness. ";
   }
 
-  if (selectedUrgent.includes("Chest pain")) {
-    reasoning += "• Chest pain may indicate serious heart or lung conditions.\n";
+  if (symptoms.includes("Chest pain")) {
+    explanationText += "Chest pain is treated as a serious symptom because it may indicate conditions affecting the heart or lungs. ";
   }
 
   if (selectedModerate.length > 0) {
-    reasoning += "• Moderate symptoms suggest medical review may be needed.\n";
+    explanationText += "Your symptoms suggest that a medical review may be needed to ensure there are no complications. ";
   }
 
   if (selectedMild.length > 0 && selectedModerate.length === 0 && selectedUrgent.length === 0) {
-    reasoning += "• Symptoms appear mild and likely self-limiting.\n";
+    explanationText += "Your symptoms appear to be mild and are commonly associated with self-limiting conditions. ";
   }
 
   if (duration === "More than 1 week" || duration === "More than 2 weeks") {
-    reasoning += "• Longer duration increases need for medical advice.\n";
+    explanationText += "Because your symptoms have lasted longer than expected, further medical advice is recommended. ";
   }
+
+  if (explanationText === "") {
+    explanationText = "Based on your symptoms, we assessed their severity using clinical safety rules to determine the safest level of care.";
+  }
+
+  reasoning += explanationText;
 
   // ===== OUTPUT =====
   let result = "SYMPTOM ASSESSMENT SUMMARY\n\n";
@@ -177,7 +206,8 @@ function assessSymptoms(age, duration, symptoms) {
   result += "Selected symptoms:\n";
   symptoms.forEach(s => result += "• " + s + "\n");
 
-  result += "\n" + reasoning + "\n";
+  result += "\n" + reasoning + "\n\n";
+  result += "Why this recommendation was given:\n" + explanation + "\n\n";
   result += "Recommendation:\n" + triage + "\n\n";
   result += "Advice:\n" + advice + "\n";
 
@@ -192,10 +222,9 @@ function showResult(text) {
   resultContainer.style.display = 'block';
   resultContainer.scrollIntoView({ behavior: 'smooth' });
 }
- 
+
 // ============ NHS CONDITION LINKS ============
 function showConditionDetails(condition) {
-
   const nhsLinks = {
     "cold": "https://www.nhs.uk/conditions/common-cold/",
     "flu": "https://www.nhs.uk/conditions/flu/",
