@@ -192,6 +192,10 @@ function showResult(text) {
   resultContainer.style.display = 'block';
   resultContainer.scrollIntoView({ behavior: 'smooth' });
 }
+ 
+// ============ NHS CONDITION LINKS ============
+function showConditionDetails(condition) {
+
   const nhsLinks = {
     "cold": "https://www.nhs.uk/conditions/common-cold/",
     "flu": "https://www.nhs.uk/conditions/flu/",
