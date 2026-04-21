@@ -192,3 +192,26 @@ function showResult(text) {
   resultContainer.style.display = 'block';
   resultContainer.scrollIntoView({ behavior: 'smooth' });
 }
+// ============ NHS CONDITION LINKS ============
+function showConditionDetails(condition) {
+
+  const nhsLinks = {
+    "cold": "https://www.nhs.uk/conditions/common-cold/",
+    "flu": "https://www.nhs.uk/conditions/flu/",
+    "allergies": "https://www.nhs.uk/conditions/allergies/",
+    "hayfever": "https://www.nhs.uk/conditions/hay-fever/",
+    "asthma": "https://www.nhs.uk/conditions/asthma/",
+    "eczema": "https://www.nhs.uk/conditions/atopic-eczema/",
+    "gastroenteritis": "https://www.nhs.uk/conditions/diarrhoea-and-vomiting/",
+    "migraine": "https://www.nhs.uk/conditions/migraine/",
+    "sore-throat": "https://www.nhs.uk/conditions/sore-throat/"
+  };
+
+  const link = nhsLinks[condition];
+
+  if (link) {
+    window.open(link, "_blank");
+  } else {
+    window.open(`https://www.nhs.uk/search/?q=${encodeURIComponent(condition)}`, "_blank");
+  }
+}
